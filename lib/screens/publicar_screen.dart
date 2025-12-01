@@ -159,6 +159,7 @@ class PublicarScreenState extends State<PublicarScreen> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
+                key: Key('publicar_button'),
                 onPressed: _isLoading ? null : _publicarReceta,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFF2A71A),
@@ -186,6 +187,7 @@ class PublicarScreenState extends State<PublicarScreen> {
         Text(label, style: const TextStyle(fontSize: 20)),
         const SizedBox(height: 8),
         TextField(
+          key: Key('${label.toLowerCase().replaceAll(' ', '_')}_field'),
           controller: controller,
           maxLines: maxLines,
           decoration: InputDecoration(
